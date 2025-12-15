@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian Hardwares Velachery</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5faff;
+  margin: 0;
+}
+header {
+  background: #1e88e5;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+.card {
+  background: white;
+  margin: 15px;
+  padding: 15px;
+  border-radius: 10px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  background: #1e88e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  margin-top: 10px;
+}
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Indian Hardwares Velachery</h2>
+  <small>Daily Accounts</small>
+</header>
+
+<div class="card">
+  <h3>Add Sale</h3>
+  <input id="saleAmount" type="number" placeholder="Amount">
+  <select id="salePayment">
+    <option>Cash</option>
+    <option>UPI</option>
+  </select>
+  <input id="saleNote" placeholder="Note">
+  <button onclick="addSale()">Save Sale</button>
+</div>
+
+<div class="card">
+  <h3>Add Expense</h3>
+  <input id="expAmount" type="number" placeholder="Amount">
+  <select id="expType">
+    <option>Labour Salary</option>
+    <option>Shop Expense</option>
+    <option>Cash Withdrawal</option>
+  </select>
+  <select id="expPayment">
+    <option>Cash</option>
+    <option>UPI</option>
+  </select>
+  <input id="expNote" placeholder="Note">
+  <button onclick="addExpense()">Save Expense</button>
+</div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbysZE218sGCCbmw5rmjI-WxHnIcMgZZAbgaGFSAqGLs4XQy0Gt3gvfpKJ-s2-sqis5DOw/exec";
+
+function addSale() {
+  fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      type: "sale",
+      amount: document.getElementById("saleAmount").value,
+      payment: document.getElementById("salePayment").value,
+      note: document.getElementById("saleNote").value
+    })
+  }).then(() => alert("Sale Saved"));
+}
+
+function addExpense() {
+  fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      type: "expense",
+      amount: document.getElementById("expAmount").value,
+      expenseType: document.getElementById("expType").value,
+      payment: document.getElementById("expPayment").value,
+      note: document.getElementById("expNote").value
+    })
+  }).then(() => alert("Expense Saved"));
+}
+</script>
+
+</body>
+</html>
